@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>多文本閱讀實驗</title>
+  
+  <link href="dist/jspsych.css" rel="stylesheet" type="text-css" />
+  
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.6;
+    }
+    #dashboard {
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 20px 40px;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+    .task-button {
+      display: block; width: 100%; padding: 15px; margin-bottom: 15px; font-size: 18px;
+      font-weight: 500; background-color: #007bff; color: white; border: none;
+      border-radius: 5px; cursor: pointer; transition: background-color 0.2s;
+    }
+    .task-button:hover:not(:disabled) { background-color: #0056b3; }
+    .task-button:disabled { background-color: #ccc; cursor: not-allowed; }
+    .completion-check { color: #28a745; font-weight: bold; margin-left: 10px; }
+    #finish-reading-button {
+      display: none; width: 100%; padding: 20px; font-size: 20px; font-weight: bold;
+      background-color: #28a745; color: white; border: none; border-radius: 5px;
+      cursor: pointer; margin-top: 20px;
+    }
+    #finish-reading-button:hover { background-color: #218838; }
+  </style>
+</head>
+
+<body>
+  
+  <div id="jspsych-target"></div>
+  <div id="dashboard" style="display: none;">
+    <h2>階段 3：多文本閱讀任務</h2>
+    <p>請依序閱讀以下四篇文本。您可以自由選擇閱讀順序，系統會記錄您的閱讀時間。<b>必須全部閱讀完畢</b>才能繼續下一階段的任務。</p>
+    <hr>
+    <div>
+      <button class="task-button" id="btn-text1">閱讀文本一 (交換學生主題)</button>
+      <span class="completion-check" id="check-text1"></span>
+    </div>
+    <div>
+      <button class="task-button" id="btn-text2">閱讀文本二 (交換學生主題)</button>
+      <span class="completion-check" id="check-text2"></span>
+    </div>
+    <div>
+      <button class="task-button" id="btn-text3">閱讀文本三 (交換學生主題)</button>
+      <span class="completion-check" id="check-text3"></span>
+    </div>
+    <div>
+      <button class="task-button" id="btn-text4">閱讀文本四 (交換學生主題)</button>
+      <span class="completion-check" id="check-text4"></span>
+    </div>
+    <button id="finish-reading-button">我已閱讀完所有文本，前往下一階段</button>
+  </div>
+
+  <script defer src="dist/jspsych.js"></script>
+  
+  <script defer src="dist/plugin-fullscreen.js"></script>
+  <script defer src="dist/plugin-html-keyboard-response.js"></script>
+  <script defer src="dist/plugin-html-button-response.js"></script>
+  <script defer src="dist/plugin-survey-likert.js"></script>
+  <script defer src="dist/plugin-call-function.js"></script>
+  
+  <script defer src="dist/plugin-survey-multi-choice.js"></script>
+  <script defer src="dist/plugin-html-slider-response.js"></script>
+  <script defer src="dist/plugin-survey-text.js"></script>
+  
+  <script defer src="experiment.js?v=10"></script>
+
+</body>
+</html>
